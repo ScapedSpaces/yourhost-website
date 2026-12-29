@@ -1,0 +1,18 @@
+__pycache__/
+.DS_Store
+ical-urls.local.json
+your-host-enquiries.jsonl
+ui_kits/layout-options/
+
+# kept on this computer, not published
+assets/fonts/
+server.py
+SKILL.md
+readme.md
+guidelines/
+components/
+_ds_manifest.json
+staywithus/
+hostwithus/
+assets/properties/shades-of-green/gallery-*.jpg
+assets/properties/shades-of-green/detail-*.jpg

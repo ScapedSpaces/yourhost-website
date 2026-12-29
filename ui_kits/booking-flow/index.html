@@ -1,0 +1,171 @@
+<!-- @dsCard group="Booking Flow" viewport="1400x900" name="Enquire to Stay" subtitle="Dates & guests → Your details → Enquiry sent" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enquire to Stay — your host.</title>
+<link rel="stylesheet" href="../../styles.css?v=5">
+<link rel="stylesheet" href="../../responsive.css?v=3">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="../../_ds_bundle.js?v=2"></script>
+<script type="text/babel" data-presets="react" src="../../_ds_overrides.jsx?v=27"></script>
+<script src="../../site-config.js?v=3"></script>
+<script src="../../enquiry.js?v=3"></script>
+<script src="../marketing-site/properties-data.js?v=4"></script>
+<style>body { background: var(--surface-page); }</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { NavBar, Footer, Button, Eyebrow, Input, Select, Callout } = window.YourHostDesignSystem_75d3b7;
+
+/* Opened from a listing's enquiry card (?stay=<slug>&in=&out=&guests=) or
+   directly. Nothing is paid or booked here — it sends an enquiry to the team,
+   who then email the guest the details to confirm. */
+const params = new URLSearchParams(window.location.search);
+const PROPS = window.YH_PROPERTIES;
+const property = PROPS.find((p) => p.slug === params.get('stay')) || PROPS[0];
+const nightsBetween = (a, b) => Math.round((new Date(b) - new Date(a)) / 86400000);
+const fmt = (k) => new Date(k).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+
+function Stepper({ step }) {
+  const steps = ['Dates & Guests', 'Your Details', 'Enquiry Sent'];
+  return (
+    <div style={{ display: 'flex', gap: 28, marginBottom: 'var(--space-8)', flexWrap: 'wrap' }}>
+      {steps.map((s, i) => (
+        <div key={s} style={{ display: 'flex', alignItems: 'center', gap: 10, opacity: i <= step ? 1 : 0.4 }}>
+          <div style={{
+            width: 24, height: 24, borderRadius: 'var(--radius-pill)', display: 'flex', alignItems: 'center', justifyContent: 'center',
+            background: i <= step ? 'var(--charcoal-black)' : 'transparent', border: `1px solid ${i <= step ? 'var(--charcoal-black)' : 'var(--border-default)'}`,
+            color: 'var(--text-inverse)', fontSize: 12, fontWeight: 600,
+          }}>{i + 1}</div>
+          <span style={{ font: 'var(--text-nav)', letterSpacing: 'var(--letter-spacing-nav)', textTransform: 'uppercase' }}>{s}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Summary({ p, start, end, guests }) {
+  const nights = start && end ? nightsBetween(start, end) : 0;
+  const row = { display: 'flex', justifyContent: 'space-between', font: 'var(--text-body-sm)', padding: '10px 0', borderTop: '1px solid var(--border-subtle)' };
+  return (
+    <div style={{ border: '1px solid var(--border-subtle)', padding: 'var(--space-6)' }}>
+      <div style={{ aspectRatio: '4/3', overflow: 'hidden', marginBottom: 'var(--space-4)', background: 'var(--stone)' }}>
+        <img src={`../marketing-site/${p.image}`} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+      </div>
+      <div style={{ fontFamily: 'var(--font-display)', fontSize: 24 }}>{p.name}</div>
+      <div style={{ font: 'var(--text-body-sm)', color: 'var(--text-secondary)', marginBottom: 'var(--space-4)' }}>{p.location}</div>
+      {nights > 0 ? (
+        <>
+          <div style={row}><span>{fmt(start)} – {fmt(end)}</span><span>{nights} night{nights > 1 ? 's' : ''}</span></div>
+          <div style={row}><span>{guests} guest{guests > 1 ? 's' : ''}</span><span /></div>
+        </>
+      ) : null}
+      <div style={{ font: 'var(--text-caption)', color: 'var(--text-muted)', marginTop: 8 }}>No payment now. Rates vary by season. We'll email you the rate and details to confirm your booking.</div>
+    </div>
+  );
+}
+
+function App() {
+  const [step, setStep] = React.useState(0);
+  const [start, setStart] = React.useState(params.get('in') || '');
+  const [end, setEnd] = React.useState(params.get('out') || '');
+  const [guests, setGuests] = React.useState(Number(params.get('guests')) || 2);
+  const [who, setWho] = React.useState({ firstName: '', lastName: '', email: '', phone: '', message: '', website: '' });
+  const [sending, setSending] = React.useState(false);
+  const [error, setError] = React.useState('');
+  React.useEffect(() => { if (window.lucide) window.lucide.createIcons(); });
+
+  const nights = start && end ? nightsBetween(start, end) : 0;
+  const upd = (k) => (e) => setWho((w) => ({ ...w, [k]: e.target.value }));
+  const goDetails = () => {
+    if (nights < 1) { setError('Please choose a check-in date and a later check-out date.'); return; }
+    setError(''); setStep(1);
+  };
+  const send = async () => {
+    setError('');
+    if (!who.firstName.trim() || !window.YH_isEmail(who.email)) { setError('Please add your name and a valid email address.'); return; }
+    setSending(true);
+    try {
+      await window.YH_submitEnquiry({
+        type: 'stay', propertyName: property.name, propertySlug: property.slug,
+        checkIn: start, checkOut: end, nights, guests,
+        ...who,
+      });
+      setStep(2);
+    } catch (e) { setError(e.message); }
+    setSending(false);
+  };
+  const errBox = error && (
+    <div style={{ padding: '10px 12px', background: 'rgba(176,58,46,0.08)', borderLeft: '3px solid #b03a2e', font: 'var(--text-body-sm)', color: '#7d2a21' }}>
+      {error} <a href={`mailto:${window.YH_ENQUIRY_EMAIL}`} style={{ color: 'inherit', textDecoration: 'underline' }}>{window.YH_ENQUIRY_EMAIL}</a>
+    </div>
+  );
+
+  return (
+    <div style={{ fontFamily: 'var(--font-body)' }}>
+      <NavBar solid active="Stay" onNavigate={(l) => { const q = { 'Stay': 'stay', 'Journal': 'journal', 'About': 'about', 'Host with us': 'host' }[l]; window.location.href = '../marketing-site/index.html' + (q ? '?page=' + q : ''); }} />
+      <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: 'var(--space-9)', padding: 'var(--space-8) var(--container-pad)', maxWidth: 'var(--container-max)', margin: '0 auto' }}>
+        <div>
+          <Eyebrow>Enquire to stay</Eyebrow>
+          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 40, margin: '10px 0 var(--space-7)' }}>Better stays. Better value.</h1>
+          <Stepper step={step} />
+
+          {step === 0 && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-5)' }}>
+                <Input label="Check in" type="date" value={start} onChange={(e) => { setStart(e.target.value); if (end && e.target.value >= end) setEnd(''); }} />
+                <Input label="Check out" type="date" value={end} onChange={(e) => setEnd(e.target.value)} />
+              </div>
+              <Select label="Guests" value={guests} onChange={(e) => setGuests(Number(e.target.value))}>
+                {Array.from({ length: property.guests }, (_, i) => <option key={i} value={i + 1}>{i + 1} guest{i ? 's' : ''}</option>)}
+              </Select>
+              {errBox}
+              <div><Button variant="primary" onClick={goDetails}>Continue</Button></div>
+            </div>
+          )}
+
+          {step === 1 && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-5)' }}>
+                <Input label="First name" placeholder="Jane" value={who.firstName} onChange={upd('firstName')} />
+                <Input label="Last name" placeholder="Smith" value={who.lastName} onChange={upd('lastName')} />
+              </div>
+              <Input label="Email" type="email" placeholder="jane@email.com" value={who.email} onChange={upd('email')} />
+              <Input label="Phone" placeholder="+27 82 000 0000" value={who.phone} onChange={upd('phone')} />
+              <input tabIndex={-1} autoComplete="off" aria-hidden="true" value={who.website} onChange={upd('website')} style={{ position: 'absolute', left: -9999, width: 1, height: 1, opacity: 0 }} />
+              {errBox}
+              <div style={{ display: 'flex', gap: 12 }}>
+                <Button variant="outline" onClick={() => { setError(''); setStep(0); }}>Back</Button>
+                <Button variant="primary" onClick={send} disabled={sending}>{sending ? 'Sending…' : 'Send enquiry'}</Button>
+              </div>
+            </div>
+          )}
+
+          {step === 2 && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
+              <Callout tone="accent">Your enquiry has been sent — check your inbox for the details to confirm your booking.</Callout>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: 28 }}>Thank you, {who.firstName.trim()}.</div>
+              <p style={{ font: 'var(--text-body)', color: 'var(--text-secondary)', maxWidth: 480 }}>
+                We'll email the details for {property.name} to {who.email.trim()} so you can confirm your booking.
+                Nothing has been charged.
+              </p>
+              <div><Button variant="dark" href="../marketing-site/index.html">Back to your host.</Button></div>
+            </div>
+          )}
+        </div>
+        <div><Summary p={property} start={start} end={end} guests={guests} /></div>
+      </div>
+      <Footer />
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

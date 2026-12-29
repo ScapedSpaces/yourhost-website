@@ -1,0 +1,47 @@
+/* ============================================================
+   YOUR HOST — Base resets (kept minimal; components use inline
+   tokens, this just resets the page shell for demos/kits)
+   ============================================================ */
+html {
+  box-sizing: border-box;
+}
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+body {
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--link-hover);
+}
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-feature-settings: var(--font-display-settings);
+  font-weight: 400;
+}
+p {
+  margin: 0;
+}
+button {
+  font-family: var(--font-body);
+}
+
+/* Page sections: generous, roomy bands that scroll normally. Heroes are tall;
+   everything else just gets enough minimum height to breathe (and to give
+   image-panel splits something to fill). */
+.page-section {
+  min-height: 70vh;
+}
+.page-section.hero {
+  min-height: 92vh;
+}

@@ -1,0 +1,115 @@
+/* ============================================================
+   YOUR HOST — Web fonts (REAL licensed trial files supplied by
+   the brand team — replaces the earlier Google Fonts substitution)
+
+   Two-typeface system per the Noble Constellation typography brief:
+     Suisse International — master typeface (logo, nav, buttons, body,
+       UI, labels, forms — everywhere except emotional headlines)
+     Canela                — editorial typeface (hero statements,
+       headlines, property stories, journal, pull-quotes only)
+
+   NOTE: these are "-Trial" font files (trial/demo cuts), not full
+   production licenses. Confirm full commercial licenses are procured
+   for both families before shipping to production — see readme.md
+   "Caveats".
+   ============================================================ */
+
+/* ---- Suisse International ---- */
+@font-face {
+  font-family: 'Suisse Intl';
+  src: url('../assets/fonts/suisse/SuisseIntlTrial-Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Suisse Intl';
+  src: url('../assets/fonts/suisse/SuisseIntlTrial-LightIt.otf') format('opentype');
+  font-weight: 300;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Suisse Intl';
+  src: url('../assets/fonts/suisse/SuisseIntlTrial-Book.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Suisse Intl';
+  src: url('../assets/fonts/suisse/SuisseIntlTrial-BookIt.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Suisse Intl';
+  src: url('../assets/fonts/suisse/SuisseIntlTrial-Regular.otf') format('opentype');
+  font-weight: 450;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Suisse Intl';
+  src: url('../assets/fonts/suisse/SuisseIntlTrial-RegularIt.otf') format('opentype');
+  font-weight: 450;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Suisse Intl';
+  src: url('../assets/fonts/suisse/SuisseIntlTrial-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Suisse Intl';
+  src: url('../assets/fonts/suisse/SuisseIntlTrial-MediumIt.otf') format('opentype');
+  font-weight: 500;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Suisse Intl';
+  src: url('../assets/fonts/suisse/SuisseIntlTrial-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Suisse Intl';
+  src: url('../assets/fonts/suisse/SuisseIntlTrial-BoldIt.otf') format('opentype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* ---- Canela ---- */
+@font-face {
+  font-family: 'Canela';
+  src: url('../assets/fonts/canela/Canela-Light-Trial.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Canela';
+  src: url('../assets/fonts/canela/Canela-LightItalic-Trial.otf') format('opentype');
+  font-weight: 300;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Canela';
+  src: url('../assets/fonts/canela/Canela-Regular-Trial.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Canela';
+  src: url('../assets/fonts/canela/Canela-RegularItalic-Trial.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Canela';
+  src: url('../assets/fonts/canela/Canela-Medium-Trial.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Canela';
+  src: url('../assets/fonts/canela/Canela-MediumItalic-Trial.otf') format('opentype');
+  font-weight: 500;
+  font-style: italic;
+}

@@ -1,0 +1,41 @@
+/* ============================================================
+   YOUR HOST — Type tokens
+   Two-typeface system: Suisse Intl (functional) + Canela (editorial)
+   ============================================================ */
+:root {
+  /* Two-typeface system (Noble Constellation spec):
+     Suisse Intl = master typeface — logo, nav, buttons, body, UI, forms.
+     Canela      = editorial typeface — hero statements, headlines,
+                   property stories, journal, pull-quotes ONLY. */
+  --font-wordmark: 'Suisse Intl', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Canela', 'Iowan Old Style', 'Georgia', serif;
+  --font-body: 'Suisse Intl', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Wordmark weight — Book, calm and refined, never bold */
+  --font-wordmark-weight: 400;
+
+  /* Canela needs no special OpenType feature overrides */
+  --font-display-settings: normal;
+
+  /* Display / editorial headline scale */
+  --text-display-xl: 400 96px/1.02 var(--font-display);   /* hero headlines */
+  --text-display-lg: 400 64px/1.05 var(--font-display);    /* section leads */
+  --text-display-md: 400 44px/1.1 var(--font-display);     /* card/feature titles */
+  --text-display-sm: 400 30px/1.2 var(--font-display);     /* property names */
+  --text-display-italic: 400 italic 30px/1.3 var(--font-display); /* taglines */
+
+  /* Body / UI scale (Suisse Intl) */
+  --text-body-lg: 400 19px/1.6 var(--font-body);
+  --text-body: 400 16px/1.65 var(--font-body);
+  --text-body-sm: 400 14px/1.55 var(--font-body);
+  --text-caption: 500 13px/1.4 var(--font-body);
+
+  /* Eyebrow / label / nav — small caps with tracking, brand signature */
+  --text-eyebrow: 600 12px/1.2 var(--font-body);
+  --letter-spacing-eyebrow: 0.12em;
+  --text-nav: 500 13px/1.2 var(--font-body);
+  --letter-spacing-nav: 0.04em;
+
+  --text-button: 600 13px/1 var(--font-body);
+  --letter-spacing-button: 0.06em;
+}

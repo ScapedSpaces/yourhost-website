@@ -1,0 +1,56 @@
+/* ============================================================
+   YOUR HOST — Color tokens
+   Primary palette per brand brief + moodboard.
+   ============================================================ */
+:root {
+  /* Base palette */
+  --charcoal-black: #0D0D0D;
+  --soft-black: #1B1B1A;
+  --warm-white: #F5F4F0;
+  --stone: #D9D6D1;
+  --noble-yellow: #FFC700;
+
+  /* Extended neutrals (derived, for hover/border states) */
+  --stone-light: #EAE8E3;
+  --stone-dark: #B7B2A9;
+  --ink-70: rgba(13, 13, 13, 0.7);
+  --ink-45: rgba(13, 13, 13, 0.45);
+  --ink-15: rgba(13, 13, 13, 0.12);
+  --paper-70: rgba(245, 244, 240, 0.7);
+  --paper-15: rgba(245, 244, 240, 0.12);
+  --yellow-dim: #E6B300;
+
+  /* Semantic — surfaces */
+  --surface-page: var(--warm-white);
+  --surface-inverse: var(--charcoal-black);
+  --surface-card: #FFFFFF;
+  --surface-card-inverse: var(--soft-black);
+  --surface-sunken: var(--stone-light);
+  --surface-overlay: rgba(13, 13, 13, 0.55);
+
+  /* Semantic — text */
+  --text-primary: var(--charcoal-black);
+  --text-secondary: var(--ink-70);
+  --text-muted: var(--ink-45);
+  --text-inverse: var(--warm-white);
+  --text-inverse-muted: var(--paper-70);
+  --text-accent: #B38600; /* accessible yellow-on-white for text use */
+
+  /* Semantic — borders & dividers */
+  --border-subtle: var(--ink-15);
+  --border-default: var(--stone-dark);
+  --border-inverse: var(--paper-15);
+  --divider-accent: var(--noble-yellow);
+
+  /* Semantic — accent / interactive */
+  --accent: var(--noble-yellow);
+  --accent-hover: var(--yellow-dim);
+  --accent-ink: var(--charcoal-black); /* text/icon color when sitting ON accent */
+  --focus-ring: var(--charcoal-black);
+
+  /* Semantic — links */
+  --link: var(--charcoal-black);
+  --link-hover: var(--text-accent);
+  --link-inverse: var(--warm-white);
+  --link-inverse-hover: var(--noble-yellow);
+}
